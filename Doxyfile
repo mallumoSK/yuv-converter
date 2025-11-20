@@ -1,0 +1,13 @@
+# Doxyfile 1.9.1
+
+PROJECT_NAME           = "YuvConverter"
+OUTPUT_DIRECTORY       = "build/doxygen"
+INPUT                  = "src/main/jni"
+RECURSIVE              = YES
+GENERATE_LATEX         = NO
+GENERATE_XML           = NO
+GENERATE_HTML          = YES
+HTML_OUTPUT            = "html"
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES

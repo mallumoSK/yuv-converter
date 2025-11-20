@@ -8,11 +8,11 @@ sudo rsync -arv --delete --exclude-from="$wr/../../.gitignore" \
 	"$tmp_dir"
 
 docker run \
-    --rm -it \
+  --rm -it \
 	-v "$tmp_dir":/project \
 	arm64-22.04/core \
 	sh -c "chmod a+x ./cmake-build.sh && ./cmake-build.sh"
 
 target_lib="$wr/../../src/main/resources/native/linux-arm64/libyuvconverter.so"
-cp "$tmp_dir/libyuvconverter.so" "$target_lib"
+mv "$tmp_dir/libyuvconverter.so" "$target_lib"
 sudo chmod +xr "$target_lib"

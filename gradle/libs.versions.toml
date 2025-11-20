@@ -6,7 +6,7 @@ dokka_core = "2.1.0"
 me_yuv-converter = "2.2.10-1.0.0"
 
 [libraries]
-me-yuv-converter = { module = "tk.mallumo:yuv-converter", version.ref = "me_yuv-converter" }
+me-yuv-converter = { module = "org.ssoft:yuv-converter", version.ref = "me_yuv-converter" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin_core" }

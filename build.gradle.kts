@@ -16,10 +16,23 @@ kotlin {
     jvmToolchain(17)
 }
 
-// Task to create a JAR with the generated documentation
+// Task to run Doxygen
+tasks.register("doxygen", Exec::class) {
+    commandLine("doxygen", "Doxyfile")
+}
+
+// Task to create a JAR with the Doxygen documentation
+val doxygenJar by tasks.registering(Jar::class) {
+    dependsOn("doxygen")
+    from("build/doxygen/html")
+    archiveClassifier.set("doxygen")
+}
+
+// Task to create a JAR with the Dokka documentation
 val javadocJar by tasks.registering(Jar::class) {
-    dependsOn(tasks.dokkaHtml)
-    from(tasks.dokkaHtml.flatMap { it.outputDirectory })
+    val dokkaTask = tasks.named("dokkaGenerateHtml")
+    dependsOn(dokkaTask)
+    from(dokkaTask.map { it.outputs })
     archiveClassifier.set("javadoc")
 }
 
@@ -29,6 +42,10 @@ publishing {
     val rKey = propertiesLocal["repsy.key"]
     repositories {
         mavenLocal()
+        maven {
+            name = "tmpRepo"
+            url = uri("/tmp/___/repo")
+        }
         maven {
             name = "repsy.io"
             url = uri("https://repo.repsy.io/mvn/${rName}/public")
@@ -42,6 +59,7 @@ publishing {
         create<MavenPublication>("maven") {
             from(components["java"])
             artifact(javadocJar)
+            artifact(doxygenJar)
         }
     }
 }
