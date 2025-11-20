@@ -62,7 +62,7 @@ Java_org_ssoft_YuvConverter_convertA420toARGB(
 
     return result;
 }
-// --- End of Java_org_ssoft_YuvConverter_convertA420aToBGRApointerExternal ---
+// --- End of Java_org_ssoft_YuvConverter_convertA420toARGB ---
 
 
 // --- Start of Java_org_ssoft_YuvConverter_convertNV12toARGB ---
@@ -111,4 +111,4 @@ Java_org_ssoft_YuvConverter_convertNV12toARGB(
 
     return result;
 }
-// --- End of Java_org_ssoft_YuvConverter_convertNV12ToBGRApointerExternal ---
+// --- End of Java_org_ssoft_YuvConverter_convertNV12toARGB ---

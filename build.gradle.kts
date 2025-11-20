@@ -3,7 +3,9 @@ import kotlin.apply
 
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.dokka)
     id("maven-publish")
+    `java-library`
 }
 
 
@@ -12,6 +14,13 @@ version = libs.versions.me.yuv.converter.get()
 
 kotlin {
     jvmToolchain(17)
+}
+
+// Task to create a JAR with the generated documentation
+val javadocJar by tasks.registering(Jar::class) {
+    dependsOn(tasks.dokkaHtml)
+    from(tasks.dokkaHtml.flatMap { it.outputDirectory })
+    archiveClassifier.set("javadoc")
 }
 
 
@@ -27,6 +36,12 @@ publishing {
                 username = rName
                 password = rKey
             }
+        }
+    }
+    publications {
+        create<MavenPublication>("maven") {
+            from(components["java"])
+            artifact(javadocJar)
         }
     }
 }
