@@ -43,10 +43,6 @@ publishing {
     repositories {
         mavenLocal()
         maven {
-            name = "tmpRepo"
-            url = uri("/tmp/___/repo")
-        }
-        maven {
             name = "repsy.io"
             url = uri("https://repo.repsy.io/mvn/${rName}/public")
             credentials {
