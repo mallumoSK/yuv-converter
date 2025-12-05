@@ -1,9 +1,9 @@
 [versions]
-kotlin_core = "2.2.10"
+kotlin_core = "2.2.21"
 dokka_core = "2.1.0"
 
 #
-me_yuv-converter = "2.2.10-1.0.0"
+me_yuv-converter = "2.2.21-1.0.0"
 
 [libraries]
 me-yuv-converter = { module = "org.ssoft:yuv-converter", version.ref = "me_yuv-converter" }
